@@ -356,6 +356,7 @@ dial-peer voice 92 Voip
  destination-pattern 92..
  session target ipv4:10.92.100.8
  codec g711ULAW
+end
 
 TASK3***TASK3***TASK3***
 TASK3***TASK3***TASK3***
@@ -527,12 +528,14 @@ application
   param aa-hunt4 ~~33
   param queue-manager-debugs 1
   param number-of-hunt-grps 4
+end
 ****************************************************************************
 HOW TO FIX THE SHYT
 config t
  application
   no service callqueue flash:app-b-acd-2.1.2.2.tcl
   no service rivanaa flash:app-b-acd-aa-2.1.2.2.tcl
+end
 !!!THEN PASTE ALL IVR COMMANDS AGAIN
 ****************************************************************************
 
