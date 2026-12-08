@@ -78,6 +78,138 @@ GitHub.com/4rthurcyber08/rivan_day2
 /19 = x.x.224.0      = 3rd,32i  = 0.0.31.x
  /22   =  x.x.252.0     = 3rd,4i   = 0.0.3.x
 
+TASK3: HOW TO SUBNET LIKE A BOSS:
+WORLDMETHOD: 15mins to rivanmethod: 3sec
+CSi: convertit, subractit, IpasoksaHiwa:
+accentureph: 10.0.0.0/8 [16m]
+     accentureCebu     accentureDavao   accentureGW    accentubeALA
+      1500agents         350agents       2500agents      220agents
+conv:    11b               9b               12b              8b
+sub/32-  /21              /23               /20              /24
+        (3rd,8i)         (3rd,2i)          (3rd,16i)       (3rd,1i)
+subnet: 10.0.8.0/21   10.0.2.0/23        10.0.16.0/20     10.0.1.0/24
+1st:   10.0.8.1       10.0.2.1             10.0.16.1        10.0.1.1
+last: 10.0.15.255     10.0.3.255           10.0.31.255      10.0.1.255
+NOTurs: 10.0.16.0/?    10.0.4.0/?        10.0.32.0/?      10.0.2.0/?
+
+                  accentureJP:               accentureBGC:   accentureMALL
+                     4500Agents                100agents:       12Agemts
+conv:                 13b                        7b             4b
+sub:/32              /19                         /25            /28
+ipasok:             (3rd,32i)                  (4th,128i)     (4th,16i)
+subnet:           10.0.32.0/19               10.0.0.128/25    10.0.0.16/28
+1st               10.0.32.1                   10.0.0.129       10.0.0.17
+Lst               10.0.63.255                 10.0.0.255       10.0.0.31            
+NotUrs:           10.0.64.0/?                 10.0.1.0/?      10.0.0.32/?
+
+@C1: 107-187
+config t
+vlan 3
+name ACCENTURECEB.COM
+vlan 4
+name ACCENTURE-JP.COM
+vlan 5
+name ACCENTUREbgc.COM
+vlan 6
+name ACCENTUREdvo.COM
+Interface vlan 3
+ desc SVIACCENTURECEB.COM
+ no shut
+ ip add 10.0.8.1 255.255.248
+Interface vlan 4
+ desc SVIACCENTURE-JP.COM
+ no shut
+ ip add 10.0.32.1 255.255.224.0
+Interface vlan 5
+ desc SVIACCENTUREbgc.COM
+ no shut
+ ip add 10.0.0.129 255.255.255.128
+Interface vlan 6
+ desc SVIACCENTUREdvo.COM
+ no shut
+ ip add 10.0.2.1 255.255.254.0
+ip dhcp excluded-add 10.0.8.1 10.0.8.100
+ip dhcp excluded-add 10.0.32.1 10.0.32.150
+ip dhcp excluded-add 10.0.0.129 10.0.0.138
+ip dhcp excluded-add 10.0.2.1 10.0.2.50
+ip dhcp pool ACCENTURECEB.COM
+ network 10.0.8.0 255.255.248.0
+ default-router 10.0.8.1
+ domain-name ACCENTURECEBu.COM
+ip dhcp pool ACCENTURE-JP.COM
+ network 10.0.32.0 255.255.224.0
+ default-router 10.0.32.1
+ domain-name ACCENTURE-JP.COM
+ip dhcp pool ACCENTUREbgc.COM
+ network 10.0.0.128 255.255.255.128
+ default-router 10.0.0.129
+ domain-name ACCENTURE-bgc.COM 
+ip dhcp pool ACCENTUREdvo.COM
+ network 10.0.2.0 255.255.254.0
+ default-router 10.0.2.1
+ domain-name ACCENTURE-DVO.COM 
+end
+DescrptionITO:for accentureCebu.com vlan=3
+@A1:
+CONFIG T
+INT E0/0
+switchport mode access
+switchport access vlan 3
+end
+@p1:
+CONFIG T
+INT E0/0
+ip address dhcp
+no shut
+do bp
+DescrptionITO:for accentureJPN.com vlan=4
+@A2:
+CONFIG T
+INT E1/0
+switchport mode access
+switchport access vlan 4
+shut
+no shut
+end
+@p2:
+CONFIG T
+INT E1/0
+ip address dhcp
+no shut
+do bp
+****for accentureBGC=v6@@@@@@
+@C2:
+CONFIG T
+INT E1/0
+switchport mode access
+switchport access vlan 6
+shut
+no shut
+end
+@s2:
+CONFIG T
+INT E1/0
+ip address dhcp
+no shut
+do bp
+****for accentureDAvao=v6@@@@@@
+@C1:
+CONFIG T
+INT E1/0
+switchport mode access
+switchport access vlan 5
+shut
+no shut
+end
+@s1:
+CONFIG T
+INT E1/0
+ip address dhcp
+no shut
+do bp
+
+
+
 TASK3: how to subnet:
 2 methods: WORLD SOLUTION:5-10   VS  RIVAN METHOD:3S
 Q1: design/configure Accenture.com callcenter(10.0.0.0/8)-16M
