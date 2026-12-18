@@ -398,7 +398,7 @@ end
 TASK11: Multiple instance STP: 802.1s
 Make FORCEs all CPU/Instances work to protect VLANs, cpu0 = is working 
 step1: sync all Vlans with VTP:vlanTrunkingProtocol:
-TAAS/BABA: d1/d2:
+TAAS/BABA: C1/C2:
 config t
 vtp domain ccna
 vtp password pass
@@ -417,7 +417,7 @@ exit
 
 step2: 
 create vlans:
-TAAS:/D1
+TAAS:/C1
 config t
 vlan 11-19
 exit
