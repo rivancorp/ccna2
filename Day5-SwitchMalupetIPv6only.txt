@@ -303,7 +303,7 @@ Darna: 802.1d: STP
 lis=15, lrn=15s, fwd: or blk.
 WonderWoman: 802.1w: rapidSTP
 "quickly,Brutally protect switches"
-SuperMan: 802.1s: MiSTP
+SuperGirl: 802.1s: MiSTP
 "Protect Many Switches at the same time!"
 
 TASK8: ACCESS PORTS VS TRUNK PORTS: lab mo sa exam.
@@ -426,7 +426,7 @@ exit
 vlan 31-39
 exit
 BABA: sh vlan brief:
-@ENABLE SUPERMAN: 802.1S
+@ENABLE SUPERGIRL: 802.1S
 cpu1: vlan 11-19
 cpu2: vlan 21-29
 cpu3: vlan 31-39
